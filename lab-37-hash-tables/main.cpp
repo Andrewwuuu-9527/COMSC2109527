@@ -1,5 +1,6 @@
 // COMSC-210 | Lab 37 | Andrew
 #include <iostream>
+#include <fstream>
 #include <string>
 using namespace std;
 
@@ -13,9 +14,21 @@ int sum_ascii(const string& str) {
 }
 
 int main() {
-    // Test the sum_ascii function with a sample string
-    string testStr = "ABC";
-    cout << "Testing sum_ascii with 'ABC': " << sum_ascii(testStr) << endl;  // Expected output: 198 (65 + 66 + 67)
+    ifstream fin("lab-37-data-3.txt");
+    if (!fin) {
+        cout << "Error opening file." << endl;
+        return 1;
+    }
+
+    long long grandTotal = 0;   // Variable to hold the grand total of ASCII sums
+    string code;
+
+    while (fin >> code) {
+        grandTotal += sum_ascii(code);  // Add the ASCII sum of the current code to the grand total
+    }
+    fin.close();
+
+    cout << "Grand total of all ASCII values: " << grandTotal << endl;  // Output the grand total
      
     return 0;
 }
