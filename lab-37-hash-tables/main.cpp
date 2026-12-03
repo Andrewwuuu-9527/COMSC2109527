@@ -2,15 +2,19 @@
 #include <iostream>
 #include <fstream>
 #include <string>
+#include <map>
+#include <list>
 using namespace std;
 
-// Function to calculate the sum of ASCII values of characters in a string
-int sum_ascii(const string& str) {
+const int TABLE_SIZE = 97;
+
+// Function to calculate the hash index for a string
+int gen_hash_index(const string& str) {
     int sum = 0;
     for (char c : str) {
         sum += (int)c;  // Add the ASCII value of the character to the sum
     }
-    return sum;
+    return sum % TABLE_SIZE;  // Return the hash index using the table size
 }
 
 int main() {
@@ -20,15 +24,30 @@ int main() {
         return 1;
     }
 
-    long long grandTotal = 0;   // Variable to hold the grand total of ASCII sums
+    // Hash table: Key = int (hash index), Value = list of strings (chained records)
+
+    map<int, list<string>> hash_table;
+
     string code;
 
     while (fin >> code) {
-        grandTotal += sum_ascii(code);  // Add the ASCII sum of the current code to the grand total
+        int index = gen_hash_index(code);
+        // Insert the code into the list at that specific hash index
+        hash_table[index].push_back(code);
     }
     fin.close();
 
-    cout << "Grand total of all ASCII values: " << grandTotal << endl;  // Output the grand total
-     
+    // Display the first 100 entries in the hash table
+    cout << "Displaying the first 100 map entries:" << endl;
+    int count = 0;
+    for (auto it = hash_table.begin(); it != hash_table.end() && count < 100; ++it) {
+        cout << "Index " << it->first << ": ";
+        for (const string& c : it->second) {
+            cout << c << " ";
+        }
+        cout << endl;
+        count++;
+    }
+    
     return 0;
 }
