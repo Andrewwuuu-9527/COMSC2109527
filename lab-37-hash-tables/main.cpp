@@ -17,6 +17,19 @@ int gen_hash_index(const string& str) {
     return sum % TABLE_SIZE;  // Return the hash index using the table size
 }
 
+// Returns true if found
+bool search_key(map<int, list<string>>& table, const string& key) {
+    int index = gen_hash_index(key);
+    if (table.find(index) != table.end()) {
+        for (const string& s : table[index]) {
+            if (s == key) {
+                return true;  // Key found
+            }
+        }
+    }
+    return false;  // Key not found
+}
+
 int main() {
     ifstream fin("lab-37-data-3.txt");
     if (!fin) {
@@ -58,13 +71,25 @@ int main() {
                     cout << "Index " << it->first << ": ";
                     for (const string& c : it->second) {
                         cout << c << " ";
-                }
+                    }
                     cout << endl;
                     count++;
                 }
                 break;
             }
-            case 6:
+
+            case 2: {
+                string key;
+                cout << "Enter key to search: ";
+                cin >> key;
+                if (search_key(hash_table, key))
+                    cout << "Key FOUND!\n";
+                else
+                    cout << "Key NOT FOUND!\n";
+                break;
+            }
+
+            case 6: 
                 cout << "Exiting...\n";
                 break;
             default:
