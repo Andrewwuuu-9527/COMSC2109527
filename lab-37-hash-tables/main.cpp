@@ -131,6 +131,21 @@ int main() {
                 break;
             }
 
+            case 5: {
+                string oldKey, newKey;
+                cout << "Enter key to modify: ";
+                cin >> oldKey;
+                if (remove_key(hash_table, oldKey)) {
+                    cout << "Enter new key: ";
+                    cin >> newKey;
+                    add_key(hash_table, newKey);
+                    cout << "Key MODIFIED.\n";
+                } else {
+                    cout << "Old key NOT FOUND. Cannot modify.\n";
+                }
+                break;
+            }
+
             case 6: 
                 cout << "Exiting...\n";
                 break;
