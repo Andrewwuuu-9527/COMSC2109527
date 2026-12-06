@@ -1,4 +1,4 @@
-// COMSC-210 | Lab 37 | Andrew
+// COMSC-210 | Lab 38 | Andrew
 #include <iostream>
 #include <fstream>
 #include <string>
@@ -38,16 +38,39 @@ int main() {
     fin.close();
 
     // Display the first 100 entries in the hash table
-    cout << "Displaying the first 100 map entries:" << endl;
-    int count = 0;
-    for (auto it = hash_table.begin(); it != hash_table.end() && count < 100; ++it) {
-        cout << "Index " << it->first << ": ";
-        for (const string& c : it->second) {
-            cout << c << " ";
+    int choice = 0;
+    do {
+        cout << "\n--- Hash Table Menu ---\n";
+        cout << "1. Print first 100 entries\n";
+        cout << "2. Search for a key\n";
+        cout << "3. Add a key\n";
+        cout << "4. Remove a key\n";
+        cout << "5. Modify a key\n";
+        cout << "6. Exit\n";
+        cout << "Enter choice: ";
+        cin >> choice;
+
+        switch (choice) {
+            case 1: {
+                cout << "\nDisplaying the first 100 map entries:\n";
+                int count = 0;
+                for (auto it = hash_table.begin(); it != hash_table.end() && count < 100; ++it) {
+                    cout << "Index " << it->first << ": ";
+                    for (const string& c : it->second) {
+                        cout << c << " ";
+                }
+                    cout << endl;
+                    count++;
+                }
+                break;
+            }
+            case 6:
+                cout << "Exiting...\n";
+                break;
+            default:
+                cout << "Feature not yet implemented.\n";
         }
-        cout << endl;
-        count++;
-    }
+    } while (choice != 6);
     
     return 0;
 }
