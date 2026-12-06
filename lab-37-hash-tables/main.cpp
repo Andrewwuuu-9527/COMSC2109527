@@ -36,6 +36,22 @@ void add_key(map<int, list<string>>& table, const string& key) {
     table[index].push_back(key);
 }
 
+// Removes a key from the hash table
+bool remove_key(map<int, list<string>>& table, const string& key) {
+    int index = gen_hash_index(key);
+    if (table.find(index) != table.end()) {
+        auto& lst = table[index];
+        for (auto it = lst.begin(); it != lst.end(); ++it) {
+            if (*it == key) {
+                lst.erase(it);
+                if (lst.empty()) table.erase(index); // Clean up empty bucket
+                return true;
+            }
+        }
+    }
+    return false;
+}
+
 int main() {
     ifstream fin("lab-37-data-3.txt");
     if (!fin) {
@@ -101,6 +117,17 @@ int main() {
                 cin >> key;
                 add_key(hash_table, key);
                 cout << "Key ADDED.\n";
+                break;
+            }
+
+            case 4: {
+                string key;
+                cout << "Enter key to remove: ";
+                cin >> key;
+                if (remove_key(hash_table, key))
+                    cout << "Key REMOVED.\n";
+                else
+                    cout << "Key NOT FOUND!\n";
                 break;
             }
 
