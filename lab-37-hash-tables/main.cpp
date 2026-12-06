@@ -30,6 +30,12 @@ bool search_key(map<int, list<string>>& table, const string& key) {
     return false;  // Key not found
 }
 
+// Adds a key to the hash table
+void add_key(map<int, list<string>>& table, const string& key) {
+    int index = gen_hash_index(key);
+    table[index].push_back(key);
+}
+
 int main() {
     ifstream fin("lab-37-data-3.txt");
     if (!fin) {
@@ -86,6 +92,15 @@ int main() {
                     cout << "Key FOUND!\n";
                 else
                     cout << "Key NOT FOUND!\n";
+                break;
+            }
+
+            case 3: {
+                string key;
+                cout << "Enter key to add: ";
+                cin >> key;
+                add_key(hash_table, key);
+                cout << "Key ADDED.\n";
                 break;
             }
 
