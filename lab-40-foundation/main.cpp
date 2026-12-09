@@ -37,5 +37,49 @@ int main() {
 
     cout << "Successfully loaded " << libraryCatalog.size() << " books." << endl;
 
+    int choice = 0;
+    do {
+        cout << "\n--- Community Library Menu ---\n";
+        cout << "1. Search book by ISBN\n";
+        cout << "2. Display all books\n";
+        cout << "3. Check out a book (coming soon)\n";
+        cout << "4. Return a book (coming soon)\n";
+        cout << "5. Undo last action (coming soon)\n";
+        cout << "6. Exit\n";
+        cout << "Enter choice: ";
+        cin >> choice;
+
+        switch (choice) {
+            case 1: {
+                string searchIsbn;
+                cout << "Enter ISBN to search: ";
+                cin >> searchIsbn;
+                if (isbnIndex.find(searchIsbn) != isbnIndex.end()) {
+                    int idx = isbnIndex[searchIsbn];
+                    cout << "FOUND: " << libraryCatalog[idx].title 
+                         << " by " << libraryCatalog[idx].author 
+                         << " (" << libraryCatalog[idx].year << ")" << endl;
+                } else {
+                    cout << "Book NOT found in system.\n";
+                }
+                break;
+            }
+
+            case 2: {
+                cout << "\n--- Book Catalog ---\n";
+                for (const auto& b : libraryCatalog) {
+                    cout << b.isbn << " | " << b.title << " | " << b.author << endl;
+                }
+                break;
+            }
+
+            case 6:
+                cout << "Exiting system. Goodbye!\n";
+                break;
+            default:
+                cout << "This feature is coming soon!\n";
+        }
+    } while (choice != 6);
+
     return 0;
 }
