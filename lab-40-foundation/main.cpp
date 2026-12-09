@@ -1,9 +1,14 @@
 // COMSC-210 | Lab 40 | Andrew
 #include <iostream>
+
 #include <fstream>
+
 #include <string>
+
 #include <vector>
+
 #include <unordered_map>
+
 using namespace std;
 
 // Define a structure to represent a book in the library
@@ -16,8 +21,8 @@ struct Book {
 };
 
 int main() {
-    vector<Book> libraryCatalog;
-    unordered_map<string, int> isbnIndex;   // Create a hash table to map ISBN to index in the catalog
+    vector < Book > libraryCatalog;
+    unordered_map < string, int > isbnIndex; // Create a hash table to map ISBN to index in the catalog
 
     ifstream fin("books.txt");
     if (!fin) {
@@ -28,7 +33,13 @@ int main() {
     string i, t, a;
     int y;
     while (fin >> i >> t >> a >> y) {
-        Book b = {i, t, a, y, false};
+        Book b = {
+            i,
+            t,
+            a,
+            y,
+            false
+        };
         libraryCatalog.push_back(b);
         // Store the index of the book in the catalog for quick lookup by ISBN
         isbnIndex[i] = libraryCatalog.size() - 1;
@@ -50,34 +61,34 @@ int main() {
         cin >> choice;
 
         switch (choice) {
-            case 1: {
-                string searchIsbn;
-                cout << "Enter ISBN to search: ";
-                cin >> searchIsbn;
-                if (isbnIndex.find(searchIsbn) != isbnIndex.end()) {
-                    int idx = isbnIndex[searchIsbn];
-                    cout << "FOUND: " << libraryCatalog[idx].title 
-                         << " by " << libraryCatalog[idx].author 
-                         << " (" << libraryCatalog[idx].year << ")" << endl;
-                } else {
-                    cout << "Book NOT found in system.\n";
-                }
-                break;
+        case 1: {
+            string searchIsbn;
+            cout << "Enter ISBN to search: ";
+            cin >> searchIsbn;
+            if (isbnIndex.find(searchIsbn) != isbnIndex.end()) {
+                int idx = isbnIndex[searchIsbn];
+                cout << "FOUND: " << libraryCatalog[idx].title <<
+                    " by " << libraryCatalog[idx].author <<
+                    " (" << libraryCatalog[idx].year << ")" << endl;
+            } else {
+                cout << "Book NOT found in system.\n";
             }
+            break;
+        }
 
-            case 2: {
-                cout << "\n--- Book Catalog ---\n";
-                for (const auto& b : libraryCatalog) {
-                    cout << b.isbn << " | " << b.title << " | " << b.author << endl;
-                }
-                break;
+        case 2: {
+            cout << "\n--- Book Catalog ---\n";
+            for (const auto & b: libraryCatalog) {
+                cout << b.isbn << " | " << b.title << " | " << b.author << endl;
             }
+            break;
+        }
 
-            case 6:
-                cout << "Exiting system. Goodbye!\n";
-                break;
-            default:
-                cout << "This feature is coming soon!\n";
+        case 6:
+            cout << "Exiting system. Goodbye!\n";
+            break;
+        default:
+            cout << "This feature is coming soon!\n";
         }
     } while (choice != 6);
 
