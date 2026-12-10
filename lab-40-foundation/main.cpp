@@ -9,6 +9,12 @@
 
 #include <unordered_map>
 
+#include <queue>
+
+#include <stack>
+
+#include <map>
+
 using namespace std;
 
 // Define a structure to represent a book in the library
@@ -20,9 +26,18 @@ struct Book {
     bool isCheckedOut;
 };
 
+// Define a structure to represent a transaction (checkout or return)
+struct Transaction {
+    string isbn;
+    string action; // "checkout" or "return"
+    string user;
+};
+
 int main() {
     vector < Book > libraryCatalog;
     unordered_map < string, int > isbnIndex; // Create a hash table to map ISBN to index in the catalog
+    map < string, queue<string> > waitlists;
+    stack < Transaction > history;
 
     ifstream fin("books.txt");
     if (!fin) {
