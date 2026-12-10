@@ -126,6 +126,36 @@ int main() {
                     
         }
 
+        case 4: {
+                string searchIsbn;
+                cout << "Enter ISBN to return: ";
+                cin >> searchIsbn;
+
+                if (isbnIndex.find(searchIsbn) != isbnIndex.end()) {
+                    int idx = isbnIndex[searchIsbn];
+                    if (libraryCatalog[idx].isCheckedOut) {
+                        libraryCatalog[idx].isCheckedOut = false;
+                        history.push({searchIsbn, "RETURN", "System"});
+                        cout << "Book returned.\n";
+
+                        // Check if there is a waitlist for this book
+                        if (!waitlists[searchIsbn].empty()) {
+                            string nextUser = waitlists[searchIsbn].front();
+                            waitlists[searchIsbn].pop();
+                            // Auto-check out the book to the next user in the waitlist
+                            libraryCatalog[idx].isCheckedOut = true;
+                            history.push({searchIsbn, "CHECKOUT", nextUser});
+                            cout << "Auto-checked out to next person in waitlist: " << nextUser << "\n";
+                        }
+                    } else {
+                        cout << "This book is not currently checked out.\n";
+                    }
+                } else {
+                    cout << "Book not found.\n";
+                }
+                break;
+        }
+
         case 6:
             cout << "Exiting system. Goodbye!\n";
             break;
