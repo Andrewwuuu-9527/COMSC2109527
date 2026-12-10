@@ -68,9 +68,9 @@ int main() {
         cout << "\n--- Community Library Menu ---\n";
         cout << "1. Search book by ISBN\n";
         cout << "2. Display all books\n";
-        cout << "3. Check out a book (coming soon)\n";
-        cout << "4. Return a book (coming soon)\n";
-        cout << "5. Undo last action (coming soon)\n";
+        cout << "3. Check out a book\n";
+        cout << "4. Return a book\n";
+        cout << "5. Undo last action\n";
         cout << "6. Exit\n";
         cout << "Enter choice: ";
         cin >> choice;
@@ -152,6 +152,31 @@ int main() {
                     }
                 } else {
                     cout << "Book not found.\n";
+                }
+                break;
+        }
+
+        case 5: {
+            if (history.empty()) {
+                    cout << "No actions to undo.\n";
+                } else {
+                    Transaction lastAction = history.top();
+                    history.pop();
+                    
+                    int idx = isbnIndex[lastAction.isbn];
+                    if (lastAction.action == "CHECKOUT") {
+                        libraryCatalog[idx].isCheckedOut = false;
+                        cout << "Undo: Checkout reversed. Book is available.\n";
+                        
+                        if (lastAction.user != "System") {
+                            waitlists[lastAction.isbn].push(lastAction.user);
+                            cout << "User " << lastAction.user << " has been returned to the waitlist.\n";
+                        }
+                    } 
+                    else if (lastAction.action == "RETURN") {
+                        libraryCatalog[idx].isCheckedOut = true;
+                        cout << "Undo: Return reversed. Book is checked out again.\n";
+                    }
                 }
                 break;
         }
