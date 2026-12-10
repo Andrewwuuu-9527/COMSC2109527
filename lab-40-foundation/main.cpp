@@ -99,6 +99,33 @@ int main() {
             break;
         }
 
+        case 3: {
+            string searchIsbn, userName;
+                cout << "Enter ISBN to check out: ";
+                cin >> searchIsbn;
+
+                if (isbnIndex.find(searchIsbn) != isbnIndex.end()) {
+                    int idx = isbnIndex[searchIsbn];
+                    if (!libraryCatalog[idx].isCheckedOut) {
+                        // Book is available, check it out
+                        libraryCatalog[idx].isCheckedOut = true;
+                        history.push({searchIsbn, "CHECKOUT", "System"});
+                        cout << "Book checked out successfully!\n";
+                    } else {
+                        // Book is already checked out, add user to waitlist
+                        cout << "Book is currently checked out. Enter your name to join waitlist: ";
+                        cin >> userName;
+                        waitlists[searchIsbn].push(userName);
+                        cout << "Added to waitlist. You are number " 
+                             << waitlists[searchIsbn].size() << " in line.\n";
+                    }
+                } else {
+                    cout << "Book not found.\n";
+                }
+                break;
+                    
+        }
+
         case 6:
             cout << "Exiting system. Goodbye!\n";
             break;
