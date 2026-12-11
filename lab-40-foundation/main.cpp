@@ -15,6 +15,8 @@
 
 #include <map>
 
+#include <limits>
+
 using namespace std;
 
 // Define a structure to represent a book in the library
@@ -73,7 +75,15 @@ int main() {
         cout << "5. Undo last action\n";
         cout << "6. Exit\n";
         cout << "Enter choice: ";
-        cin >> choice;
+        cin >> choice; 
+
+        // Check for invalid input (non-integer or out of range)
+        if (cin.fail()) {
+            cin.clear();    // clear the error flag
+            cin.ignore(numeric_limits<streamsize>::max(), '\n');    // discard invalid input
+            cout << "Invalid input! Please enter a number from 1 to 6.\n";
+            continue;   // skip the rest of the loop and prompt for input again
+        }
 
         switch (choice) {
         case 1: {
